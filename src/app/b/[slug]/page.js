@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { PageFlip } from "page-flip";
 import { fetchFlipbookBySlug } from "@/lib/flipbookCloud";
 
-export default function SharedFlipbookPage() {
+function SharedFlipbookContent() {
   const params = useParams();
   const slug = params?.slug;
 
@@ -214,3 +214,10 @@ export default function SharedFlipbookPage() {
     </main>
   );
 }
+
+export default function SharedFlipbookPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+          <p class
