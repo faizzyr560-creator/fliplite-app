@@ -8,58 +8,59 @@ import { listFlipbooks, removeCloudFlipbook } from "@/lib/flipbookCloud";
 
 const USE_CASES = [
   {
-    title: "Digital Restaurant & Cafe Menus",
+    title: "Digital Restaurant Menu Link & PDF Menu to Flipbook",
     description:
-      "Turn menu PDFs into fast, zoomable flipbooks that diners can open on any phone with a single link.",
+      "Turn PDF menus into a mobile-friendly cafe menu or digital restaurant menu link that diners can open fast on any phone without heavy downloads.",
   },
   {
-    title: "Product Catalogs & Lookbooks",
+    title: "Digital Product Catalog Online & Interactive Lookbook",
     description:
-      "Present collections, specs, and pricing in an interactive page-flip format without heavy file downloads.",
+      "Publish an interactive catalog flipbook or online lookbook maker experience so buyers can flip through products smoothly in their browser.",
   },
   {
-    title: "Brochures, Guides & Portfolios",
+    title: "Digital Brochure Maker & Shareable Business Brochure Link",
     description:
-      "Share clean company profiles, real estate brochures, and creative portfolios across chat and social channels.",
+      "Create a shareable business brochure link or interactive real estate brochure from a PDF and send it anywhere with a single click.",
   },
 ];
 
 const HOW_IT_WORKS = [
   {
     step: "1",
-    title: "Upload Your PDF",
+    title: "Upload PDF to Page Flip Online",
     description:
-      "Choose your Menu, Brochure, or Catalog PDF to prepare interactive flipbook pages.",
+      "Select your menu, catalog, or brochure PDF to prepare interactive flipbook pages in seconds.",
   },
   {
     step: "2",
-    title: "Preview & Save",
+    title: "Preview & Save in Cloud",
     description:
-      "Review page layout and save your flipbook to cloud storage with a clean URL.",
+      "Check page transitions and save your flipbook with a clean URL ready for sharing.",
   },
   {
     step: "3",
-    title: "Share Direct Link",
+    title: "Share Direct Link Anywhere",
     description:
-      "Copy and send your /b/ link so readers view it smoothly on desktop or mobile.",
+      "Use FlipLite as a shareable PDF link viewer so readers open your flipbook smoothly on mobile and desktop.",
   },
 ];
 
 const FAQS = [
   {
-    question: "How do I turn a PDF into a shareable flipbook with FlipLite?",
+    question: "How can I turn a PDF into a shareable flipbook online free?",
     answer:
-      "Upload your PDF file using the uploader above, preview the flipbook pages, and share the generated /b/ link directly with your audience.",
+      "Upload your PDF to FlipLite, preview the page-flip experience, and save it to get a shareable /b/ link that opens directly in web browsers.",
   },
   {
-    question: "Do readers need to download an app or large PDF file?",
+    question: "How do I share a large PDF without downloading it for the reader?",
     answer:
-      "No. FlipLite flipbooks open in the browser via a lightweight shareable link on both mobile and desktop devices.",
+      "Instead of sending a heavy PDF attachment, convert it with FlipLite and share the flipbook link so visitors can view pages directly on mobile or desktop.",
   },
   {
-    question: "Can I create separate flipbooks for menus, brochures, and catalogs?",
+    question:
+      "Can I use FlipLite for a digital restaurant menu link, product catalog, and brochure?",
     answer:
-      "Yes. You can organize separate flipbooks with categories like Menu, Brochure, or Catalog and manage or delete them anytime.",
+      "Yes. FlipLite supports separate flipbooks for menus, interactive product catalogs, lookbooks, and business or real estate brochures.",
   },
 ];
 
@@ -125,7 +126,7 @@ export default function Home() {
           priceCurrency: "USD",
         },
         description:
-          "Turn PDFs into interactive, mobile-friendly flipbooks for menus, brochures, and catalogs with instant shareable links.",
+          "Interactive flipbook maker web tool to turn PDFs into shareable flipbooks for digital menus, product catalogs, lookbooks, and brochures.",
       },
       {
         "@type": "FAQPage",
@@ -158,7 +159,10 @@ export default function Home() {
               Beta
             </span>
           </div>
-          <nav aria-label="Page sections" className="hidden sm:flex items-center gap-5 text-xs text-gray-600">
+          <nav
+            aria-label="Page sections"
+            className="hidden sm:flex items-center gap-5 text-xs text-gray-600"
+          >
             <a href="#your-flipbooks" className="hover:text-gray-900">
               Flipbooks
             </a>
@@ -180,7 +184,7 @@ export default function Home() {
                 Turn Any PDF Into a Shareable Flipbook Online
               </h1>
               <p className="text-gray-600 text-sm sm:text-base mb-8">
-                Convert PDFs into interactive flipbooks for your Menu, Brochure, or Catalog and share a direct link—no download needed.
+                Interactive flipbook maker web app for digital menus, product catalogs, lookbooks, and brochures—share a direct link with zero download needed.
               </p>
               <PdfUploader onFileSelect={(file) => setSelectedFile(file)} />
             </div>
@@ -264,7 +268,7 @@ export default function Home() {
                 id="how-it-works-heading"
                 className="text-xl font-bold text-gray-900 mb-4"
               >
-                How FlipLite Works
+                How FlipLite Works as a PDF to Flipbook Viewer
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {HOW_IT_WORKS.map((item) => (
@@ -289,7 +293,7 @@ export default function Home() {
                 id="use-cases-heading"
                 className="text-xl font-bold text-gray-900 mb-4"
               >
-                Popular PDF Flipbook Use Cases
+                Popular Use Cases: Menus, Catalogs &amp; Brochures
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 {USE_CASES.map((useCase) => (
