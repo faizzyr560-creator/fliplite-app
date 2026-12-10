@@ -6,6 +6,63 @@ import PdfUploader from "@/components/PdfUploader";
 import FlipbookViewer from "@/components/FlipbookViewer";
 import { listFlipbooks, removeCloudFlipbook } from "@/lib/flipbookCloud";
 
+const USE_CASES = [
+  {
+    title: "Digital Restaurant & Cafe Menus",
+    description:
+      "Turn menu PDFs into fast, zoomable flipbooks that diners can open on any phone with a single link.",
+  },
+  {
+    title: "Product Catalogs & Lookbooks",
+    description:
+      "Present collections, specs, and pricing in an interactive page-flip format without heavy file downloads.",
+  },
+  {
+    title: "Brochures, Guides & Portfolios",
+    description:
+      "Share clean company profiles, real estate brochures, and creative portfolios across chat and social channels.",
+  },
+];
+
+const HOW_IT_WORKS = [
+  {
+    step: "1",
+    title: "Upload Your PDF",
+    description:
+      "Choose your Menu, Brochure, or Catalog PDF to prepare interactive flipbook pages.",
+  },
+  {
+    step: "2",
+    title: "Preview & Save",
+    description:
+      "Review page layout and save your flipbook to cloud storage with a clean URL.",
+  },
+  {
+    step: "3",
+    title: "Share Direct Link",
+    description:
+      "Copy and send your /b/ link so readers view it smoothly on desktop or mobile.",
+  },
+];
+
+const FAQS = [
+  {
+    question: "How do I turn a PDF into a shareable flipbook with FlipLite?",
+    answer:
+      "Upload your PDF file using the uploader above, preview the flipbook pages, and share the generated /b/ link directly with your audience.",
+  },
+  {
+    question: "Do readers need to download an app or large PDF file?",
+    answer:
+      "No. FlipLite flipbooks open in the browser via a lightweight shareable link on both mobile and desktop devices.",
+  },
+  {
+    question: "Can I create separate flipbooks for menus, brochures, and catalogs?",
+    answer:
+      "Yes. You can organize separate flipbooks with categories like Menu, Brochure, or Catalog and manage or delete them anytime.",
+  },
+];
+
 export default function Home() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [flipbooks, setFlipbooks] = useState([]);
@@ -53,8 +110,44 @@ export default function Home() {
     }
   };
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: "FlipLite",
+        url: "https://fliplite-app.vercel.app",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Web",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+        description:
+          "Turn PDFs into interactive, mobile-friendly flipbooks for menus, brochures, and catalogs with instant shareable links.",
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-gray-50 flex flex-col justify-between">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+
       <header className="w-full border-b bg-white py-4 px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -65,26 +158,34 @@ export default function Home() {
               Beta
             </span>
           </div>
-          <p className="text-xs text-gray-500 hidden sm:block">
-            Create Menus, Brochures & Catalogs • Share via Link
-          </p>
+          <nav aria-label="Page sections" className="hidden sm:flex items-center gap-5 text-xs text-gray-600">
+            <a href="#your-flipbooks" className="hover:text-gray-900">
+              Flipbooks
+            </a>
+            <a href="#use-cases" className="hover:text-gray-900">
+              Use Cases
+            </a>
+            <a href="#faq" className="hover:text-gray-900">
+              FAQ
+            </a>
+          </nav>
         </div>
       </header>
 
       <section className="flex-1 flex flex-col items-center px-4 py-8">
         {!selectedFile ? (
-          <div className="w-full max-w-4xl">
+          <div className="w-full max-w-4xl space-y-14">
             <div className="w-full max-w-2xl mx-auto text-center">
               <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3 tracking-tight">
-                Turn Any PDF Into a Shareable Flipbook
+                Turn Any PDF Into a Shareable Flipbook Online
               </h1>
               <p className="text-gray-600 text-sm sm:text-base mb-8">
-                Add separate flipbooks for your Menu, Brochure, or Catalog and share a direct link—no download needed.
+                Convert PDFs into interactive flipbooks for your Menu, Brochure, or Catalog and share a direct link—no download needed.
               </p>
               <PdfUploader onFileSelect={(file) => setSelectedFile(file)} />
             </div>
 
-            <div className="mt-12">
+            <div id="your-flipbooks">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-gray-900">
                   Your Flipbooks ({flipbooks.length})
@@ -108,7 +209,7 @@ export default function Home() {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {flipbooks.map((book) => (
-                    <div
+                    <article
                       key={book.id}
                       className="bg-white border rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-4"
                     >
@@ -152,11 +253,80 @@ export default function Home() {
                           {deletingId === book.id ? "..." : "Delete"}
                         </button>
                       </div>
-                    </div>
+                    </article>
                   ))}
                 </div>
               )}
             </div>
+
+            <section id="how-it-works" aria-labelledby="how-it-works-heading">
+              <h2
+                id="how-it-works-heading"
+                className="text-xl font-bold text-gray-900 mb-4"
+              >
+                How FlipLite Works
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {HOW_IT_WORKS.map((item) => (
+                  <div
+                    key={item.step}
+                    className="bg-white border rounded-2xl p-5 shadow-sm"
+                  >
+                    <span className="inline-block text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-800 mb-2">
+                      Step {item.step}
+                    </span>
+                    <h3 className="text-base font-bold text-gray-900 mb-1">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-gray-600">{item.description}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="use-cases" aria-labelledby="use-cases-heading">
+              <h2
+                id="use-cases-heading"
+                className="text-xl font-bold text-gray-900 mb-4"
+              >
+                Popular PDF Flipbook Use Cases
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {USE_CASES.map((useCase) => (
+                  <article
+                    key={useCase.title}
+                    className="bg-white border rounded-2xl p-5 shadow-sm"
+                  >
+                    <h3 className="text-base font-bold text-gray-900 mb-1.5">
+                      {useCase.title}
+                    </h3>
+                    <p className="text-sm text-gray-600">{useCase.description}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+
+            <section id="faq" aria-labelledby="faq-heading">
+              <h2
+                id="faq-heading"
+                className="text-xl font-bold text-gray-900 mb-4"
+              >
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-3">
+                {FAQS.map((faq) => (
+                  <article
+                    key={faq.question}
+                    className="bg-white border rounded-2xl p-5 shadow-sm"
+                  >
+                    <h3 className="text-base font-bold text-gray-900 mb-1">
+                      {faq.question}
+                    </h3>
+                    <p className="text-sm text-gray-600">{faq.answer}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         ) : (
           <FlipbookViewer
