@@ -12,6 +12,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  applicationName: "FlipLite",
   metadataBase: new URL("https://fliplite-app.vercel.app"),
   title: {
     default: "FlipLite — Free PDF to Flipbook Maker & Shareable Link Tool",
@@ -51,7 +52,12 @@ export const metadata = {
     googleBot: {
       index: true,
       follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
+  },
+  verification: {
+    google: "MEsM99x_e4WfgKEmCvNv2WblWYDZTEh6PLaWB3vYHK0",
   },
 };
 
