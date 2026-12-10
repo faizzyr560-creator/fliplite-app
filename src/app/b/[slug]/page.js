@@ -220,4 +220,11 @@ export default function SharedFlipbookPage() {
     <Suspense
       fallback={
         <main className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
-          <p class
+          <p className="text-sm text-gray-600">Loading flipbook...</p>
+        </main>
+      }
+    >
+      <SharedFlipbookContent />
+    </Suspense>
+  );
+}
